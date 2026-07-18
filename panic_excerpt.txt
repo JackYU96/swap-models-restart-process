@@ -1,0 +1,20 @@
+panic(cpu 0 caller 0xfffffe004ac0433c): watchdog timeout: no checkins from watchdogd in 93 seconds (299 total checkins since monitoring last enabled)
+Debugger message: panic
+OS version: 25F84
+Kernel version: Darwin Kernel Version 25.5.0: Tue Jun  9 22:28:34 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T6041
+
+Compressor Info: 12% of compressed pages limit (OK) and 8% of segments limit (OK) with 7 swapfiles and OK swap space
+
+Panicked task 0xfffffe28ddfa6b18: 0 pages, 677 threads: pid 0: kernel_task
+Panicked thread: 0xfffffe1e4833e280, backtrace: 0xfffffe4954007760, tid: 852
+      Kernel Extensions in backtrace:
+         com.apple.driver.AppleARMWatchdogTimer(1.0)
+
+[trimmed: full backtrace and per-core state]
+
+Context: at panic time a llama.cpp sidecar process (llama-cpp-python 0.3.33,
+Metal, 24 GB Apple Silicon) was hot-swapping a 12B Q4_K_M model (~9 GB
+resident) for a 14B Q5_K_M (~11 GB resident) inside one process. Both sets
+of weights were wired simultaneously; wired pages neither swap nor compress;
+userspace starved; watchdogd missed checkins for 93 s; the kernel rebooted
+the machine.
