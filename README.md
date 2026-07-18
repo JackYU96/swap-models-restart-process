@@ -1,6 +1,6 @@
 # The model switcher that kernel-panicked my Mac
 
-> Also on dev.to: https://dev.to/jackyu96 (link below once published)
+> Also on dev.to: https://dev.to/jackyu96/the-model-switcher-that-kernel-panicked-my-mac-1o4j
 
 I shipped a model switcher last week. A settings screen, two local GGUF models on disk, a "Make active" button. I clicked it, watched a spinner for about ninety seconds, and then my Mac rebooted.
 
